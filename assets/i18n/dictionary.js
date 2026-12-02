@@ -15,6 +15,7 @@ window.I18N = {
     /* ---------- index.html: nav ---------- */
     "nav.about": "sobre-mi",
     "nav.tech": "tecnologias",
+    "nav.experience": "experiencia",
     "nav.projects": "proyectos",
     "nav.education": "formacion",
     "nav.contact": "contacto",
@@ -36,6 +37,28 @@ window.I18N = {
     /* ---------- index.html: tecnologías ---------- */
     "tech.eyebrow": "stack",
     "tech.title": "Tecnologías",
+
+    /* ---------- index.html: experiencia ---------- */
+    "exp.eyebrow": "trayectoria",
+    "exp.title": "Experiencia",
+    "exp.current": "Actual",
+    "exp.site": "Sitio web",
+    "exp.itlg.source": "ITLG para Ascentio",
+    "exp.itlg.role": "QA Engineer",
+    "exp.itlg.desc":
+      "Actualmente formo parte del equipo de QA de ITLG asignado a Ascentio, participando en el aseguramiento de calidad de los productos de software del cliente: análisis de requerimientos, diseño y ejecución de pruebas, automatización y seguimiento de defectos junto a los equipos de desarrollo.",
+    "exp.invap.source": "INVAP S.A.U. · Remoto · 01/2024 — 06/2026",
+    "exp.invap.role": "QA Engineer",
+    "exp.invap.desc":
+      "Aseguramiento de calidad de software crítico, incluyendo la computadora de a bordo (OBC) del satélite SABIA-Mar. Diseño y mantenimiento de suites de regresión automatizadas con Robot Framework y Python (700+ casos de prueba) integradas en pipelines de CI/CD con Jenkins y GitLab CI. Pruebas funcionales, de integración, end-to-end y de APIs, validación de datos con SQL, análisis de requerimientos desde etapas tempranas, gestión de defectos en Jira y preparación de evidencia para decisiones de release, en equipos Scrum.",
+    "exp.wallbit.source": "Wallbit · Freelance · Fintech · 10/2023 — 12/2023",
+    "exp.wallbit.role": "QA Tester — Performance Testing",
+    "exp.wallbit.desc":
+      "Pruebas de performance y carga con Apache JMeter sobre una plataforma fintech, validando el comportamiento del sistema bajo condiciones de tráfico esperadas, con análisis y reporte de resultados. Testing manual complementario y exposición a Cypress dentro del pipeline de CI/CD.",
+    "exp.ldp.source": "LibroDePases · 04/2022 — 06/2022",
+    "exp.ldp.role": "QA Documentation",
+    "exp.ldp.desc":
+      "Testing de APIs REST con Postman y validación de la documentación funcional y técnica, incluyendo la revisión y actualización de especificaciones Swagger/OpenAPI para asegurar que reflejaran el comportamiento real de los endpoints.",
 
     /* ---------- index.html: proyectos ---------- */
     "projects.eyebrow": "portfolio",
@@ -224,6 +247,7 @@ window.I18N = {
     /* ---------- index.html: nav ---------- */
     "nav.about": "about",
     "nav.tech": "tech-stack",
+    "nav.experience": "experience",
     "nav.projects": "projects",
     "nav.education": "education",
     "nav.contact": "contact",
@@ -245,6 +269,28 @@ window.I18N = {
     /* ---------- index.html: tech stack ---------- */
     "tech.eyebrow": "stack",
     "tech.title": "Tech Stack",
+
+    /* ---------- index.html: experience ---------- */
+    "exp.eyebrow": "career",
+    "exp.title": "Experience",
+    "exp.current": "Current",
+    "exp.site": "Website",
+    "exp.itlg.source": "ITLG for Ascentio",
+    "exp.itlg.role": "QA Engineer",
+    "exp.itlg.desc":
+      "I'm currently part of ITLG's QA team assigned to Ascentio, working on quality assurance for the client's software products: requirements analysis, test design and execution, automation and defect tracking alongside the development teams.",
+    "exp.invap.source": "INVAP S.A.U. · Remote · 01/2024 — 06/2026",
+    "exp.invap.role": "QA Engineer",
+    "exp.invap.desc":
+      "Quality assurance for mission-critical software, including the On-Board Computer (OBC) of the SABIA-Mar satellite. Designed and maintained automated regression suites with Robot Framework and Python (700+ test cases) integrated into CI/CD pipelines with Jenkins and GitLab CI. Functional, integration, end-to-end and API testing, SQL data validation, early-stage requirements analysis, defect management in Jira and release evidence for go/no-go decisions, within Scrum teams.",
+    "exp.wallbit.source": "Wallbit · Freelance · Fintech · 10/2023 — 12/2023",
+    "exp.wallbit.role": "QA Tester — Performance Testing",
+    "exp.wallbit.desc":
+      "Performance and load testing with Apache JMeter on a fintech platform, validating system behavior under expected traffic conditions, with results analysis and reporting. Complementary manual testing and exposure to Cypress within the CI/CD pipeline.",
+    "exp.ldp.source": "LibroDePases · 04/2022 — 06/2022",
+    "exp.ldp.role": "QA Documentation",
+    "exp.ldp.desc":
+      "REST API testing with Postman and validation of functional and technical documentation, including reviewing and updating Swagger/OpenAPI specifications so they matched the endpoints' actual behavior.",
 
     /* ---------- index.html: projects ---------- */
     "projects.eyebrow": "portfolio",

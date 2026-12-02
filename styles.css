@@ -891,6 +891,15 @@ p {
   margin-bottom: 0.3rem;
 }
 
+/* ---------- Experience ---------- */
+#experiencia .project-tech {
+  margin-bottom: 0;
+}
+
+.exp-meta {
+  margin-bottom: var(--sp-2);
+}
+
 /* ---------- Contact ---------- */
 .contact {
   text-align: left;
