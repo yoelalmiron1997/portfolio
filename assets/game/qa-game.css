@@ -233,6 +233,56 @@
   color: var(--qa-danger);
 }
 
+/* ---------- Selector de nave ---------- */
+.qa-ship-picker {
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.qa-ship-options,
+.qa-ship-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.qa-ship-opt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.qa-ship-opt:hover,
+.qa-ship-opt[aria-pressed="true"] {
+  border-color: var(--qa-shield);
+  color: var(--text-primary);
+}
+
+.qa-ship-opt[aria-pressed="true"] {
+  background: var(--accent-pass-dim);
+}
+
+.qa-ship-color {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--surface-raised);
+  background: var(--swatch);
+  box-shadow: 0 0 0 1px var(--border-strong);
+  cursor: pointer;
+  padding: 0;
+}
+
+.qa-ship-color[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--swatch);
+}
+
 /* ---------- Popups flotantes (assertions / snippets) ---------- */
 .qa-float {
   position: fixed;
