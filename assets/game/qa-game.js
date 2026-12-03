@@ -24,11 +24,19 @@
   // que funcione igual en GitHub Pages y en local.
   var SHIP_HEIGHT = 84; // alto en px del cohete en pantalla
   var SHIP_NOSE = SHIP_HEIGHT / 2; // distancia del centro a la punta
-  var SHIP_IMG = new Image();
+  // El cohete se dibuja en dos partes: el cuerpo y la llama por separado,
+  // así la llama se anima según el empuje (antes venía "pegada" en el PNG
+  // y se veía siempre encendida, con una segunda llama despegada abajo).
+  var SHIP_IMG = new Image(); // cohete completo (ícono del botón)
+  var SHIP_BODY = new Image(); // 160x248, sin llama
+  var SHIP_FLAME = new Image(); // 48x72, arranca en la tobera
+  var BODY_W = 160, BODY_H = 248, NOZZLE_Y = 236, FLAME_W = 48, FLAME_H = 72;
   (function () {
     var cur = document.currentScript;
-    var base = cur && cur.src ? cur.src.replace(/[^/]*$/, "") : "assets/game/";
+    var base = cur && cur.src ? cur.src.replace(/[^/?]*(\?.*)?$/, "") : "assets/game/";
     SHIP_IMG.src = base + "rocket.png";
+    SHIP_BODY.src = base + "rocket-body.png";
+    SHIP_FLAME.src = base + "rocket-flame.png";
   })();
 
   var WIN_TIME_SECONDS = 60;
@@ -1095,28 +1103,43 @@
     ctx.translate(-this.recoil, 0); // retroceso visual al disparar
     var glow = this.coverage >= 55 ? "#5fc98d" : "#d97757";
     var thrusting = this.keys["w"] || this.keys["arrowup"];
-    if (SHIP_IMG.complete && SHIP_IMG.naturalWidth) {
+    var braking = this.keys["s"] || this.keys["arrowdown"];
+    if (SHIP_BODY.complete && SHIP_BODY.naturalWidth) {
+      var k = SHIP_HEIGHT / BODY_H; // escala px de sprite -> px de pantalla
       var sh = SHIP_HEIGHT;
-      var sw = sh * (SHIP_IMG.naturalWidth / SHIP_IMG.naturalHeight);
-      // Llama extra al acelerar (detrás del cohete)
-      if (thrusting) {
-        var len = sh * 0.35 + rand(0, sh * 0.15);
-        var grad = ctx.createLinearGradient(-sh / 2, 0, -sh / 2 - len, 0);
-        grad.addColorStop(0, "rgba(255, 214, 90, 0.95)");
-        grad.addColorStop(1, "rgba(217, 119, 87, 0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(-sh / 2 + 4, -sw * 0.16);
-        ctx.lineTo(-sh / 2 - len, 0);
-        ctx.lineTo(-sh / 2 + 4, sw * 0.16);
-        ctx.closePath();
-        ctx.fill();
-      }
-      // El PNG apunta hacia arriba; lo giramos para que apunte en +X.
+      var sw = BODY_W * k;
+      // Los sprites apuntan hacia arriba; los giramos para que apunten en +X.
       ctx.rotate(Math.PI / 2);
+
+      // Llama: chica y titilante en reposo, larga y viva al acelerar.
+      if (SHIP_FLAME.complete && SHIP_FLAME.naturalWidth) {
+        var t = performance.now() / 1000;
+        var flick = 0.5 + 0.5 * Math.sin(t * 38) * Math.sin(t * 23 + 1.3);
+        var len = thrusting ? 1.35 + flick * 0.45 : braking ? 0.7 + flick * 0.2 : 0.38 + flick * 0.14;
+        var wid = thrusting ? 1.12 + flick * 0.1 : 0.9;
+        var fw = FLAME_W * k * wid;
+        var fh = FLAME_H * k * len;
+        var fy = -sh / 2 + NOZZLE_Y * k - 1;
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        if (thrusting) {
+          var halo = ctx.createRadialGradient(0, fy + fh * 0.45, 0, 0, fy + fh * 0.45, fh * 0.75);
+          halo.addColorStop(0, "rgba(255, 190, 80, 0.45)");
+          halo.addColorStop(1, "rgba(255, 120, 40, 0)");
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(0, fy + fh * 0.45, fh * 0.75, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalCompositeOperation = "source-over";
+        ctx.drawImage(SHIP_FLAME, -fw / 2, fy, fw, fh);
+        ctx.restore();
+      }
+
       ctx.shadowColor = glow;
       ctx.shadowBlur = 14;
-      ctx.drawImage(SHIP_IMG, -sw / 2, -sh / 2, sw, sh);
+      ctx.drawImage(SHIP_BODY, -sw / 2, -sh / 2, sw, sh);
+      ctx.shadowBlur = 0;
     } else {
       // Fallback vectorial mientras carga la imagen
       ctx.strokeStyle = glow;
