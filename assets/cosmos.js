@@ -82,6 +82,7 @@
       bumps: bumps,
     };
     rk.x = placeX(rk);
+    rk.sats = [];
     return rk;
   }
 
@@ -165,6 +166,24 @@
     for (var k = 0; k < rockCount; k++) {
       rocks.push(makeRock(rand(Math.min(7, maxR), maxR), k % 2 === 0 ? -1 : 1));
     }
+    // Satélites orbitando: 1 o 2 por luna, en la mitad de las lunas
+    for (var q = 0; q < rocks.length; q++) {
+      if (q % 2 === 1 && rocks.length > 2) continue;
+      var nS = Math.random() < 0.5 ? 1 : 2;
+      for (var m = 0; m < nS; m++) {
+        var orb = rocks[q].r * rand(2.4, 3.6) + m * rocks[q].r * 1.1;
+        if (g) orb = Math.min(orb, g * 0.42 + m * 8); // no invadir el contenido
+        rocks[q].sats.push({
+          a: orb, // semieje mayor
+          b: orb * rand(0.28, 0.42), // perspectiva de la órbita
+          tilt: rand(-0.5, 0.5),
+          ang: rand(0, Math.PI * 2),
+          speed: rand(0.35, 0.7) * (Math.random() < 0.5 ? -1 : 1),
+          size: rand(1.25, 1.6),
+          blink: rand(0, Math.PI * 2),
+        });
+      }
+    }
     buildNebula();
   }
 
@@ -175,9 +194,83 @@
     return "rgba(242, 239, 230," + a + ")";
   }
 
-  function drawRock(rk, scrollY, light) {
+  function rockY(rk, scrollY) {
     var y = rk.y - scrollY * rk.depth;
-    y = ((y % (H + 80)) + (H + 80)) % (H + 80) - 40;
+    return ((y % (H + 80)) + (H + 80)) % (H + 80) - 40;
+  }
+
+  // Satélite chiquito: cuerpo dorado, dos paneles solares y una luz que
+  // titila. "front" dibuja la mitad de la órbita que pasa por delante de
+  // la luna; "back" la de atrás (más tenue y apenas más chico).
+  function drawSats(rk, y, light, t, layer) {
+    var faint = gutters() ? 1 : 0.45;
+    rk.sats.forEach(function (st) {
+      var front = Math.sin(st.ang) > 0;
+      if ((layer === "front") !== front) return;
+      ctx.save();
+      ctx.translate(rk.x, y);
+      ctx.rotate(st.tilt);
+
+      // Media órbita (línea punteada tenue)
+      ctx.globalAlpha = (light ? 0.22 : 0.35) * faint;
+      ctx.strokeStyle = light ? "#3f4c45" : "#9fb0a5";
+      ctx.lineWidth = 0.7;
+      ctx.setLineDash([2, 4]);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, st.a, st.b, 0, layer === "front" ? 0 : Math.PI, layer === "front" ? Math.PI : Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      var sx = Math.cos(st.ang) * st.a;
+      var sy = Math.sin(st.ang) * st.b;
+      var sc = st.size * (front ? 1 : 0.8);
+      ctx.translate(sx, sy);
+      ctx.rotate(-st.tilt + st.ang * 0.15);
+      ctx.globalAlpha = (light ? 0.6 : 1) * (front ? 1 : 0.55) * faint;
+
+      // Paneles solares
+      ctx.fillStyle = light ? "#2c6690" : "#4f7fb8";
+      ctx.strokeStyle = light ? "#1d4a6b" : "#9cc3ee";
+      ctx.lineWidth = 0.5;
+      [-1, 1].forEach(function (side) {
+        ctx.beginPath();
+        ctx.rect(side < 0 ? -11 * sc : 3.5 * sc, -2.6 * sc, 7.5 * sc, 5.2 * sc);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath(); // líneas de las celdas
+        ctx.moveTo((side < 0 ? -7.25 : 7.25) * sc, -2.6 * sc);
+        ctx.lineTo((side < 0 ? -7.25 : 7.25) * sc, 2.6 * sc);
+        ctx.stroke();
+      });
+      // Brazo + cuerpo
+      ctx.fillStyle = "#c9cfcb";
+      ctx.fillRect(-3.5 * sc, -0.5 * sc, 7 * sc, 1 * sc);
+      ctx.fillStyle = "#e3b45f";
+      ctx.fillRect(-2.6 * sc, -3 * sc, 5.2 * sc, 6 * sc);
+      ctx.fillStyle = "rgba(255,255,255,0.5)";
+      ctx.fillRect(-2.6 * sc, -3 * sc, 5.2 * sc, 1.2 * sc);
+      // Antena
+      ctx.strokeStyle = "#c9cfcb";
+      ctx.beginPath();
+      ctx.moveTo(0, -3 * sc);
+      ctx.lineTo(0, -6.5 * sc);
+      ctx.stroke();
+      // Luz que titila
+      var on = reduceMotion ? 1 : Math.max(0, Math.sin(t * 0.004 + st.blink));
+      if (on > 0.2) {
+        ctx.fillStyle = "rgba(255, 90, 80," + on + ")";
+        ctx.shadowColor = "rgba(255, 90, 80, 0.9)";
+        ctx.shadowBlur = light ? 0 : 6;
+        ctx.beginPath();
+        ctx.arc(0, -6.8 * sc, 1.1 * sc, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+  }
+
+  function drawRock(rk, scrollY, light) {
+    var y = rockY(rk, scrollY);
     var r = rk.r;
 
     ctx.save();
@@ -280,7 +373,12 @@
     }
 
     // Mini lunas / asteroides con cráteres
-    for (var k = 0; k < rocks.length; k++) drawRock(rocks[k], scrollY, light);
+    for (var k = 0; k < rocks.length; k++) {
+      var ry = rockY(rocks[k], scrollY);
+      drawSats(rocks[k], ry, light, t, "back");
+      drawRock(rocks[k], scrollY, light);
+      drawSats(rocks[k], ry, light, t, "front");
+    }
 
     // Estrella fugaz
     if (shooting && !light) {
@@ -305,6 +403,9 @@
       rk.x += rk.vx * dt;
       rk.y += rk.vy * dt;
       rk.rot += rk.vr * dt;
+      rk.sats.forEach(function (st) {
+        st.ang += st.speed * dt;
+      });
       var g = gutters();
       if (g) {
         // Rebotan dentro de su margen lateral
