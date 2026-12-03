@@ -41,6 +41,8 @@ window.I18N = {
     /* ---------- index.html: tecnologías ---------- */
     "tech.eyebrow": "stack",
     "tech.title": "Tecnologías",
+    "tech.aiEyebrow": "stack de IA",
+    "tech.aiTitle": "Inteligencia Artificial",
 
     /* ---------- index.html: experiencia ---------- */
     "exp.eyebrow": "trayectoria",
@@ -277,6 +279,8 @@ window.I18N = {
     /* ---------- index.html: tech stack ---------- */
     "tech.eyebrow": "stack",
     "tech.title": "Tech Stack",
+    "tech.aiEyebrow": "AI stack",
+    "tech.aiTitle": "Artificial Intelligence",
 
     /* ---------- index.html: experience ---------- */
     "exp.eyebrow": "career",
