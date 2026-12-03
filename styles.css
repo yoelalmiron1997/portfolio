@@ -149,6 +149,16 @@ button:focus-visible,
   pointer-events: none;
 }
 
+/* ---------- Cosmos (estrellas + mini cráteres) ---------- */
+.cosmos {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* ---------- Layout helpers ---------- */
 .wrap {
   max-width: var(--content-max);
@@ -889,6 +899,15 @@ p {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 0.3rem;
+}
+
+/* ---------- Experience ---------- */
+#experiencia .project-tech {
+  margin-bottom: 0;
+}
+
+.exp-meta {
+  margin-bottom: var(--sp-2);
 }
 
 /* ---------- Contact ---------- */

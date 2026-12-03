@@ -15,6 +15,7 @@ window.I18N = {
     /* ---------- index.html: nav ---------- */
     "nav.about": "sobre-mi",
     "nav.tech": "tecnologias",
+    "nav.experience": "experiencia",
     "nav.projects": "proyectos",
     "nav.education": "formacion",
     "nav.contact": "contacto",
@@ -36,6 +37,28 @@ window.I18N = {
     /* ---------- index.html: tecnologías ---------- */
     "tech.eyebrow": "stack",
     "tech.title": "Tecnologías",
+
+    /* ---------- index.html: experiencia ---------- */
+    "exp.eyebrow": "trayectoria",
+    "exp.title": "Experiencia",
+    "exp.current": "Actual",
+    "exp.site": "Sitio web",
+    "exp.itlg.source": "ITLG para Ascentio",
+    "exp.itlg.role": "QA de Integración",
+    "exp.itlg.desc":
+      "Actualmente me desempeño como QA de integración en ITLG, asignado a Ascentio: valido la integración entre componentes y sistemas del cliente, diseñando y ejecutando pruebas de integración y end-to-end, analizando requerimientos e interfaces y dando seguimiento a los defectos junto a los equipos de desarrollo.",
+    "exp.invap.source": "INVAP S.A.U. · Remoto · 01/2024 — 06/2026",
+    "exp.invap.role": "QA Tester — Manual & Automation",
+    "exp.invap.desc":
+      "Testing manual y automatizado de software crítico, incluyendo la computadora de a bordo (OBC) del satélite SABIA-Mar. Validación de productos ETL y sus pipelines de datos, con verificación de series temporales en InfluxDB a través de InfluxProxy y servicios desplegados en contenedores gestionados con Portainer. Automatización con Python, Pytest y Robot Framework (suites de regresión de 700+ casos) ejecutada en pipelines de Jenkins. Pruebas funcionales, de integración y end-to-end, gestión de defectos en Jira y evidencia para decisiones de release, en equipos Scrum.",
+    "exp.wallbit.source": "Wallbit · Freelance · Fintech · 10/2023 — 12/2023",
+    "exp.wallbit.role": "QA Tester — Performance Testing",
+    "exp.wallbit.desc":
+      "Pruebas de performance y carga con Apache JMeter sobre una plataforma fintech, validando el comportamiento del sistema bajo condiciones de tráfico esperadas, con análisis y reporte de resultados. Testing manual complementario y exposición a Cypress dentro del pipeline de CI/CD.",
+    "exp.ldp.source": "LibroDePases · 04/2022 — 06/2022",
+    "exp.ldp.role": "QA Documentation",
+    "exp.ldp.desc":
+      "Testing de APIs REST con Postman y validación de la documentación funcional y técnica, incluyendo la revisión y actualización de especificaciones Swagger/OpenAPI para asegurar que reflejaran el comportamiento real de los endpoints.",
 
     /* ---------- index.html: proyectos ---------- */
     "projects.eyebrow": "portfolio",
@@ -224,6 +247,7 @@ window.I18N = {
     /* ---------- index.html: nav ---------- */
     "nav.about": "about",
     "nav.tech": "tech-stack",
+    "nav.experience": "experience",
     "nav.projects": "projects",
     "nav.education": "education",
     "nav.contact": "contact",
@@ -245,6 +269,28 @@ window.I18N = {
     /* ---------- index.html: tech stack ---------- */
     "tech.eyebrow": "stack",
     "tech.title": "Tech Stack",
+
+    /* ---------- index.html: experience ---------- */
+    "exp.eyebrow": "career",
+    "exp.title": "Experience",
+    "exp.current": "Current",
+    "exp.site": "Website",
+    "exp.itlg.source": "ITLG for Ascentio",
+    "exp.itlg.role": "Integration QA",
+    "exp.itlg.desc":
+      "I currently work as an Integration QA at ITLG, assigned to Ascentio: I validate the integration between the client's components and systems, designing and running integration and end-to-end tests, analyzing requirements and interfaces, and tracking defects alongside the development teams.",
+    "exp.invap.source": "INVAP S.A.U. · Remote · 01/2024 — 06/2026",
+    "exp.invap.role": "QA Tester — Manual & Automation",
+    "exp.invap.desc":
+      "Manual and automated testing of mission-critical software, including the On-Board Computer (OBC) of the SABIA-Mar satellite. Validated ETL products and their data pipelines, checking time-series data in InfluxDB through InfluxProxy and containerized services managed with Portainer. Automation with Python, Pytest and Robot Framework (regression suites of 700+ test cases) running in Jenkins pipelines. Functional, integration and end-to-end testing, defect management in Jira and release evidence for go/no-go decisions, within Scrum teams.",
+    "exp.wallbit.source": "Wallbit · Freelance · Fintech · 10/2023 — 12/2023",
+    "exp.wallbit.role": "QA Tester — Performance Testing",
+    "exp.wallbit.desc":
+      "Performance and load testing with Apache JMeter on a fintech platform, validating system behavior under expected traffic conditions, with results analysis and reporting. Complementary manual testing and exposure to Cypress within the CI/CD pipeline.",
+    "exp.ldp.source": "LibroDePases · 04/2022 — 06/2022",
+    "exp.ldp.role": "QA Documentation",
+    "exp.ldp.desc":
+      "REST API testing with Postman and validation of functional and technical documentation, including reviewing and updating Swagger/OpenAPI specifications so they matched the endpoints' actual behavior.",
 
     /* ---------- index.html: projects ---------- */
     "projects.eyebrow": "portfolio",

@@ -31,6 +31,7 @@
   </script>
 </head>
 <body>
+  <canvas class="cosmos" data-cosmos aria-hidden="true"></canvas>
   <div class="bg-grid" aria-hidden="true"></div>
 
   <header class="site-nav">
@@ -57,6 +58,7 @@
         <ul class="nav-links" id="primary-nav" data-nav-links>
           <li><a href="#sobre-mi" data-i18n="nav.about">sobre-mi</a></li>
           <li><a href="#tecnologias" data-i18n="nav.tech">tecnologias</a></li>
+          <li><a href="#experiencia" data-i18n="nav.experience">experiencia</a></li>
           <li><a href="#proyectos" data-i18n="nav.projects">proyectos</a></li>
           <li><a href="#formacion" data-i18n="nav.education">formacion</a></li>
           <li><a href="#contacto" data-i18n="nav.contact">contacto</a></li>
@@ -206,6 +208,122 @@
       </div>
     </section>
 
+    <!-- ============ EXPERIENCIA ============ -->
+    <section class="section" id="experiencia">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow" data-i18n="exp.eyebrow">trayectoria</p>
+            <h2 data-i18n="exp.title">Experiencia</h2>
+          </div>
+        </div>
+        <div class="edu-list">
+          <div class="edu-block reveal">
+            <div>
+              <p class="edu-source" data-i18n="exp.itlg.source">ITLG para Ascentio</p>
+              <h3 data-i18n="exp.itlg.role">QA de Integración</h3>
+              <p class="exp-meta"><span class="status status-progress" data-i18n="exp.current">Actual</span></p>
+              <p class="project-desc" data-i18n="exp.itlg.desc">
+                Actualmente me desempeño como QA de integración en ITLG, asignado a Ascentio: valido la integración entre componentes y sistemas del cliente, diseñando y ejecutando pruebas de integración y end-to-end, analizando requerimientos e interfaces y dando seguimiento a los defectos junto a los equipos de desarrollo.
+              </p>
+              <div class="project-tech">
+                <span>Python</span>
+                <span>Robot Framework</span>
+                <span>Jira</span>
+                <span>Git</span>
+              </div>
+            </div>
+            <a
+              href="https://www.ascentio.com.ar/"
+              class="btn btn-ghost"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="exp.site"
+              >Sitio web</a
+            >
+          </div>
+
+          <div class="edu-block reveal">
+            <div>
+              <p class="edu-source" data-i18n="exp.invap.source">INVAP S.A.U. · Remoto · 01/2024 — 06/2026</p>
+              <h3 data-i18n="exp.invap.role">QA Tester — Manual &amp; Automation</h3>
+              <p class="project-desc" data-i18n="exp.invap.desc">
+                Testing manual y automatizado de software crítico, incluyendo la computadora de a bordo (OBC) del satélite SABIA-Mar. Validación de productos ETL y sus pipelines de datos, con verificación de series temporales en InfluxDB a través de InfluxProxy y servicios desplegados en contenedores gestionados con Portainer. Automatización con Python, Pytest y Robot Framework (suites de regresión de 700+ casos) ejecutada en pipelines de Jenkins. Pruebas funcionales, de integración y end-to-end, gestión de defectos en Jira y evidencia para decisiones de release, en equipos Scrum.
+              </p>
+              <div class="project-tech">
+                <span>Python</span>
+                <span>Pytest</span>
+                <span>Robot Framework</span>
+                <span>Jenkins</span>
+                <span>ETL</span>
+                <span>Pipelines</span>
+                <span>InfluxDB</span>
+                <span>InfluxProxy</span>
+                <span>Portainer</span>
+                <span>Jira</span>
+              </div>
+            </div>
+            <a
+              href="https://www.invap.com.ar/"
+              class="btn btn-ghost"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="exp.site"
+              >Sitio web</a
+            >
+          </div>
+
+          <div class="edu-block reveal">
+            <div>
+              <p class="edu-source" data-i18n="exp.wallbit.source">Wallbit · Freelance · Fintech · 10/2023 — 12/2023</p>
+              <h3 data-i18n="exp.wallbit.role">QA Tester — Performance Testing</h3>
+              <p class="project-desc" data-i18n="exp.wallbit.desc">
+                Pruebas de performance y carga con Apache JMeter sobre una plataforma fintech, validando el comportamiento del sistema bajo condiciones de tráfico esperadas, con análisis y reporte de resultados. Testing manual complementario y exposición a Cypress dentro del pipeline de CI/CD.
+              </p>
+              <div class="project-tech">
+                <span>Apache JMeter</span>
+                <span>Performance Testing</span>
+                <span>Load Testing</span>
+                <span>Cypress</span>
+              </div>
+            </div>
+            <a
+              href="https://www.wallbit.io/es"
+              class="btn btn-ghost"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="exp.site"
+              >Sitio web</a
+            >
+          </div>
+
+          <div class="edu-block reveal">
+            <div>
+              <p class="edu-source" data-i18n="exp.ldp.source">LibroDePases · 04/2022 — 06/2022</p>
+              <h3 data-i18n="exp.ldp.role">QA Documentation</h3>
+              <p class="project-desc" data-i18n="exp.ldp.desc">
+                Testing de APIs REST con Postman y validación de la documentación funcional y técnica, incluyendo la revisión y actualización de especificaciones Swagger/OpenAPI para asegurar que reflejaran el comportamiento real de los endpoints.
+              </p>
+              <div class="project-tech">
+                <span>REST APIs</span>
+                <span>Postman</span>
+                <span>Swagger</span>
+                <span>OpenAPI</span>
+              </div>
+            </div>
+            <a
+              href="https://home.ldptech.ai/es/"
+              class="btn btn-ghost"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="exp.site"
+              >Sitio web</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PROYECTOS ============ -->
     <section class="section" id="proyectos">
       <div class="wrap">
@@ -348,6 +466,7 @@
   </footer>
 
   <script src="assets/theme.js"></script>
+  <script src="assets/cosmos.js"></script>
   <script src="assets/i18n/dictionary.js"></script>
   <script src="data/projects.js"></script>
   <script src="script.js"></script>

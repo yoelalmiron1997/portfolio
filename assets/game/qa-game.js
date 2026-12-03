@@ -20,6 +20,17 @@
   var TARGET_SELECTOR =
     ".project-card, .edu-block, .tech-tag, h1, h2, .terminal, .hero-kicker";
 
+  // Sprite de la nave (cohete). Se resuelve relativo a este script para
+  // que funcione igual en GitHub Pages y en local.
+  var SHIP_HEIGHT = 84; // alto en px del cohete en pantalla
+  var SHIP_NOSE = SHIP_HEIGHT / 2; // distancia del centro a la punta
+  var SHIP_IMG = new Image();
+  (function () {
+    var cur = document.currentScript;
+    var base = cur && cur.src ? cur.src.replace(/[^/]*$/, "") : "assets/game/";
+    SHIP_IMG.src = base + "rocket.png";
+  })();
+
   var WIN_TIME_SECONDS = 60;
   var LOSE_HOLD_SECONDS = 6;
   var BURST_THRESHOLD = 4;
@@ -569,7 +580,7 @@
     var hr = this.hudRect;
     if (!hr) return;
     var ship = this.ship;
-    var margin = 16; // "radio" aproximado de la nave
+    var margin = SHIP_NOSE * 0.8; // "radio" aproximado de la nave
     var left = hr.left - margin;
     var right = hr.right + margin;
     var top = hr.top - margin;
@@ -778,8 +789,8 @@
     var ship = this.ship;
     var speed = 480;
     this.bullets.push({
-      x: ship.x + Math.cos(ship.angle) * 18,
-      y: ship.y + Math.sin(ship.angle) * 18,
+      x: ship.x + Math.cos(ship.angle) * SHIP_NOSE,
+      y: ship.y + Math.sin(ship.angle) * SHIP_NOSE,
       vx: Math.cos(ship.angle) * speed + ship.vx,
       vy: Math.sin(ship.angle) * speed + ship.vy,
       life: 1.4,
@@ -815,8 +826,8 @@
     var ship = this.ship;
     var speed = 380;
     this.bullets.push({
-      x: ship.x + Math.cos(ship.angle) * 18,
-      y: ship.y + Math.sin(ship.angle) * 18,
+      x: ship.x + Math.cos(ship.angle) * SHIP_NOSE,
+      y: ship.y + Math.sin(ship.angle) * SHIP_NOSE,
       vx: Math.cos(ship.angle) * speed + ship.vx,
       vy: Math.sin(ship.angle) * speed + ship.vy,
       life: 1.4,
@@ -947,20 +958,40 @@
     ctx.save();
     ctx.translate(ship.x, ship.y);
     ctx.rotate(ship.angle);
-    ctx.strokeStyle = this.coverage >= 55 ? "#5fc98d" : "#d97757";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(14, 0);
-    ctx.lineTo(-10, 8);
-    ctx.lineTo(-6, 0);
-    ctx.lineTo(-10, -8);
-    ctx.closePath();
-    ctx.stroke();
-    if (this.keys["w"] || this.keys["arrowup"]) {
-      ctx.strokeStyle = "rgba(220, 174, 103, 0.9)";
+    var glow = this.coverage >= 55 ? "#5fc98d" : "#d97757";
+    var thrusting = this.keys["w"] || this.keys["arrowup"];
+    if (SHIP_IMG.complete && SHIP_IMG.naturalWidth) {
+      var sh = SHIP_HEIGHT;
+      var sw = sh * (SHIP_IMG.naturalWidth / SHIP_IMG.naturalHeight);
+      // Llama extra al acelerar (detrás del cohete)
+      if (thrusting) {
+        var len = sh * 0.35 + rand(0, sh * 0.15);
+        var grad = ctx.createLinearGradient(-sh / 2, 0, -sh / 2 - len, 0);
+        grad.addColorStop(0, "rgba(255, 214, 90, 0.95)");
+        grad.addColorStop(1, "rgba(217, 119, 87, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(-sh / 2 + 4, -sw * 0.16);
+        ctx.lineTo(-sh / 2 - len, 0);
+        ctx.lineTo(-sh / 2 + 4, sw * 0.16);
+        ctx.closePath();
+        ctx.fill();
+      }
+      // El PNG apunta hacia arriba; lo giramos para que apunte en +X.
+      ctx.rotate(Math.PI / 2);
+      ctx.shadowColor = glow;
+      ctx.shadowBlur = 14;
+      ctx.drawImage(SHIP_IMG, -sw / 2, -sh / 2, sw, sh);
+    } else {
+      // Fallback vectorial mientras carga la imagen
+      ctx.strokeStyle = glow;
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(-6, 0);
-      ctx.lineTo(-16 - rand(0, 6), 0);
+      ctx.moveTo(SHIP_NOSE, 0);
+      ctx.lineTo(-SHIP_NOSE * 0.7, SHIP_NOSE * 0.55);
+      ctx.lineTo(-SHIP_NOSE * 0.4, 0);
+      ctx.lineTo(-SHIP_NOSE * 0.7, -SHIP_NOSE * 0.55);
+      ctx.closePath();
       ctx.stroke();
     }
     ctx.restore();
