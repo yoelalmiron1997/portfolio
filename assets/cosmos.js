@@ -101,7 +101,7 @@
       [220, 174, 103], // ámbar
     ];
     var g = gutters();
-    var clouds = W < 720 ? 4 : 9;
+    var clouds = g ? 5 : 0; // en pantallas angostas no hay nebulosas
     for (var i = 0; i < clouds; i++) {
       var c = palette[i % palette.length];
       var side = i % 2 === 0 ? -1 : 1;
@@ -114,8 +114,8 @@
       n.rotate(rand(0, Math.PI));
       n.scale(1, rand(0.45, 0.8));
       var grad = n.createRadialGradient(0, 0, 0, 0, 0, r);
-      grad.addColorStop(0, "rgba(" + c.join(",") + ", 0.16)");
-      grad.addColorStop(0.45, "rgba(" + c.join(",") + ", 0.07)");
+      grad.addColorStop(0, "rgba(" + c.join(",") + ", 0.05)");
+      grad.addColorStop(0.45, "rgba(" + c.join(",") + ", 0.022)");
       grad.addColorStop(1, "rgba(" + c.join(",") + ", 0)");
       n.fillStyle = grad;
       n.beginPath();
@@ -124,8 +124,8 @@
       n.restore();
     }
     // Polvo de estrellas dentro de las nubes
-    for (var k = 0; k < (W * H) / 9000; k++) {
-      n.fillStyle = "rgba(255, 255, 255," + rand(0.08, 0.3) + ")";
+    for (var k = 0; k < (W * H) / 30000; k++) {
+      n.fillStyle = "rgba(255, 255, 255," + rand(0.05, 0.15) + ")";
       n.beginPath();
       n.arc(rand(0, W), rand(0, H), rand(0.3, 0.7), 0, Math.PI * 2);
       n.fill();
@@ -142,14 +142,14 @@
     canvas.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    var count = Math.round((W * H) / 5200);
+    var count = Math.round((W * H) / (W < 720 ? 11000 : 8000));
     stars = [];
     for (var i = 0; i < count; i++) {
       var layer = Math.random();
       stars.push({
         x: rand(0, W),
         y: rand(0, H),
-        r: layer < 0.65 ? rand(0.5, 1) : layer < 0.9 ? rand(1, 1.6) : rand(1.7, 2.6),
+        r: layer < 0.75 ? rand(0.4, 0.9) : layer < 0.96 ? rand(0.9, 1.3) : rand(1.3, 1.8),
         depth: layer < 0.7 ? 0.04 : layer < 0.95 ? 0.08 : 0.14,
         phase: rand(0, Math.PI * 2),
         speed: rand(0.6, 2.2),
@@ -160,7 +160,7 @@
     // Con márgenes amplios: varias lunas por lado. Sin márgenes (mobile,
     // pantallas angostas): solo un par, chicas y muy tenues.
     var g = gutters();
-    var rockCount = g ? (g > 160 ? 6 : 4) : 2;
+    var rockCount = g ? (g > 160 ? 4 : 3) : 1;
     var maxR = g ? Math.min(20, g / 2 - 8) : 9;
     rocks = [];
     for (var k = 0; k < rockCount; k++) {
@@ -168,8 +168,8 @@
     }
     // Satélites orbitando: 1 o 2 por luna, en la mitad de las lunas
     for (var q = 0; q < rocks.length; q++) {
-      if (q % 2 === 1 && rocks.length > 2) continue;
-      var nS = Math.random() < 0.5 ? 1 : 2;
+      if (!g || q % 2 === 1) continue;
+      var nS = 1;
       for (var m = 0; m < nS; m++) {
         var orb = rocks[q].r * rand(2.4, 3.6) + m * rocks[q].r * 1.1;
         if (g) orb = Math.min(orb, g * 0.42 + m * 8); // no invadir el contenido
@@ -212,7 +212,7 @@
       ctx.rotate(st.tilt);
 
       // Media órbita (línea punteada tenue)
-      ctx.globalAlpha = (light ? 0.22 : 0.35) * faint;
+      ctx.globalAlpha = (light ? 0.14 : 0.2) * faint;
       ctx.strokeStyle = light ? "#3f4c45" : "#9fb0a5";
       ctx.lineWidth = 0.7;
       ctx.setLineDash([2, 4]);
@@ -226,7 +226,7 @@
       var sc = st.size * (front ? 1 : 0.8);
       ctx.translate(sx, sy);
       ctx.rotate(-st.tilt + st.ang * 0.15);
-      ctx.globalAlpha = (light ? 0.6 : 1) * (front ? 1 : 0.55) * faint;
+      ctx.globalAlpha = (light ? 0.45 : 0.7) * (front ? 1 : 0.5) * faint;
 
       // Paneles solares
       ctx.fillStyle = light ? "#2c6690" : "#4f7fb8";
@@ -277,8 +277,7 @@
     ctx.translate(rk.x, y);
     ctx.rotate(rk.rot);
     var faint = gutters() ? 1 : 0.45;
-    // Halo de luz alrededor de la luna (iluminada por el "sol")
-    if (!light) {
+    if (false) { // halo desactivado: fondo más sobrio
       var halo = ctx.createRadialGradient(0, 0, r * 0.6, 0, 0, r * 2.6);
       halo.addColorStop(0, rk.tint === "moon" ? "rgba(170, 210, 255, 0.28)" : "rgba(255, 180, 120, 0.26)");
       halo.addColorStop(1, "rgba(0, 0, 0, 0)");
@@ -288,7 +287,7 @@
       ctx.arc(0, 0, r * 2.6, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.globalAlpha = (light ? 0.4 : 0.85) * faint;
+    ctx.globalAlpha = (light ? 0.3 : 0.5) * faint;
 
     // Cuerpo con contorno irregular
     var base = rk.tint === "moon" ? [150, 160, 155] : [168, 128, 104];
@@ -344,25 +343,15 @@
       var y = s.y - scrollY * s.depth;
       y = ((y % H) + H) % H;
       var tw = reduceMotion ? 0.9 : 0.6 + 0.4 * Math.sin(t * 0.001 * s.speed + s.phase);
-      // Resplandor suave alrededor de las estrellas medianas y grandes
-      if (s.r > 1 && !light) {
-        var gl = ctx.createRadialGradient(s.x, y, 0, s.x, y, s.r * 4.5);
-        gl.addColorStop(0, starColor(s, tw * 0.55, light));
-        gl.addColorStop(1, starColor(s, 0, light));
-        ctx.fillStyle = gl;
-        ctx.beginPath();
-        ctx.arc(s.x, y, s.r * 4.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = starColor(s, Math.min(1, tw * (light ? 0.7 : 1.1)), light);
+      ctx.fillStyle = starColor(s, tw * (light ? 0.5 : 0.7), light);
       ctx.beginPath();
       ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
       ctx.fill();
       // Destello en cruz para las estrellas más grandes
       if (s.r > 1.6 && !light) {
-        var len = s.r * (4 + 3 * tw);
-        ctx.strokeStyle = starColor(s, tw * 0.6, light);
-        ctx.lineWidth = 0.8;
+        var len = s.r * 2.6;
+        ctx.strokeStyle = starColor(s, tw * 0.22, light);
+        ctx.lineWidth = 0.6;
         ctx.beginPath();
         ctx.moveTo(s.x - len, y);
         ctx.lineTo(s.x + len, y);
@@ -435,7 +424,7 @@
       shooting.life -= dt * 1.1;
       if (shooting.life <= 0) {
         shooting = null;
-        nextShootAt = ts + rand(6000, 14000);
+        nextShootAt = ts + rand(14000, 26000);
       }
     }
 

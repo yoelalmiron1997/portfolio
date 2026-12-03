@@ -39,6 +39,150 @@
     SHIP_FLAME.src = base + "rocket-flame.png";
   })();
 
+  // ---- Personalización de la nave ----
+  var SHIP_MODELS = ["rocket", "fighter", "ufo", "classic"];
+  var SHIP_COLORS = {
+    green: "#5fc98d",
+    blue: "#7fa6c9",
+    amber: "#dcae67",
+    red: "#d97757",
+    violet: "#a98be0",
+  };
+  var SHIP_PREF_KEY = "portfolio_ship";
+
+  function loadShipPref() {
+    var pref = { model: "rocket", color: "green" };
+    try {
+      var raw = JSON.parse(localStorage.getItem(SHIP_PREF_KEY) || "{}");
+      if (SHIP_MODELS.indexOf(raw.model) !== -1) pref.model = raw.model;
+      if (SHIP_COLORS[raw.color]) pref.color = raw.color;
+    } catch (e) {
+      /* sin localStorage: usamos los valores por defecto */
+    }
+    return pref;
+  }
+
+  function saveShipPref(pref) {
+    try {
+      localStorage.setItem(SHIP_PREF_KEY, JSON.stringify(pref));
+    } catch (e) {}
+  }
+
+  // Naves vectoriales: dibujadas apuntando a +X, con largo total = SHIP_HEIGHT.
+  function drawVectorShip(ctx, model, color, thrusting) {
+    var L = SHIP_NOSE; // mitad del largo
+    var t = performance.now() / 1000;
+    var flick = 0.5 + 0.5 * Math.sin(t * 38) * Math.sin(t * 23 + 1.3);
+
+    function exhaust(x, y, w, len) {
+      var f = len * (thrusting ? 1.6 + flick * 0.6 : 0.5 + flick * 0.2);
+      var gr = ctx.createLinearGradient(x, 0, x - f, 0);
+      gr.addColorStop(0, "rgba(255, 240, 190, 0.95)");
+      gr.addColorStop(0.4, "rgba(255, 170, 60, 0.85)");
+      gr.addColorStop(1, "rgba(217, 119, 87, 0)");
+      ctx.fillStyle = gr;
+      ctx.beginPath();
+      ctx.moveTo(x, y - w);
+      ctx.quadraticCurveTo(x - f * 0.6, y, x - f, y);
+      ctx.quadraticCurveTo(x - f * 0.6, y, x, y + w);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.lineJoin = "round";
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 14;
+
+    if (model === "fighter") {
+      exhaust(-L * 0.62, -L * 0.22, L * 0.09, L * 0.55);
+      exhaust(-L * 0.62, L * 0.22, L * 0.09, L * 0.55);
+      // Alas
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(L * 0.1, 0);
+      ctx.lineTo(-L * 0.55, -L * 0.85);
+      ctx.lineTo(-L * 0.75, -L * 0.85);
+      ctx.lineTo(-L * 0.55, 0);
+      ctx.lineTo(-L * 0.75, L * 0.85);
+      ctx.lineTo(-L * 0.55, L * 0.85);
+      ctx.closePath();
+      ctx.fill();
+      // Fuselaje
+      ctx.fillStyle = "#e9ece8";
+      ctx.beginPath();
+      ctx.moveTo(L, 0);
+      ctx.lineTo(L * 0.2, -L * 0.2);
+      ctx.lineTo(-L * 0.62, -L * 0.3);
+      ctx.lineTo(-L * 0.62, L * 0.3);
+      ctx.lineTo(L * 0.2, L * 0.2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      // Cabina
+      ctx.fillStyle = "#2f6db3";
+      ctx.beginPath();
+      ctx.ellipse(L * 0.3, 0, L * 0.22, L * 0.09, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-L * 0.4, 0);
+      ctx.lineTo(L * 0.05, 0);
+      ctx.stroke();
+    } else if (model === "ufo") {
+      // El platillo no tiene "frente": un haz de luz indica hacia dónde va
+      if (thrusting) exhaust(-L * 0.75, 0, L * 0.12, L * 0.45);
+      ctx.fillStyle = "#c9cfcb";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, L * 0.95, L * 0.95, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, L * 0.72, L * 0.72, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Cúpula
+      var dome = ctx.createRadialGradient(-L * 0.12, -L * 0.12, 0, 0, 0, L * 0.42);
+      dome.addColorStop(0, "rgba(220, 240, 255, 0.95)");
+      dome.addColorStop(1, "rgba(90, 150, 210, 0.9)");
+      ctx.fillStyle = dome;
+      ctx.beginPath();
+      ctx.arc(0, 0, L * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+      // Luces que giran
+      for (var i = 0; i < 8; i++) {
+        var a = (i / 8) * Math.PI * 2 + t * 2.5;
+        ctx.fillStyle = i % 2 ? "rgba(255, 240, 160, 0.95)" : "rgba(255, 255, 255, 0.6)";
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * L * 0.84, Math.sin(a) * L * 0.84, L * 0.06, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Indicador de dirección (cañón)
+      ctx.fillStyle = "#e9ece8";
+      ctx.beginPath();
+      ctx.moveTo(L, 0);
+      ctx.lineTo(L * 0.8, -L * 0.1);
+      ctx.lineTo(L * 0.8, L * 0.1);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      // Clásica: la nave triangular original, más grande
+      if (thrusting) exhaust(-L * 0.4, 0, L * 0.14, L * 0.6);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.fillStyle = "rgba(13, 21, 18, 0.6)";
+      ctx.beginPath();
+      ctx.moveTo(L, 0);
+      ctx.lineTo(-L * 0.75, L * 0.6);
+      ctx.lineTo(-L * 0.4, 0);
+      ctx.lineTo(-L * 0.75, -L * 0.6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+  }
+
   var WIN_TIME_SECONDS = 60;
   var LOSE_HOLD_SECONDS = 6;
   var BURST_THRESHOLD = 4;
@@ -105,6 +249,10 @@
         "<kbd>A</kbd><kbd>D</kbd> rotar · <kbd>W</kbd><kbd>S</kbd> empuje · <kbd>Espacio</kbd> disparar feature · <kbd>R</kbd> disparar CI/CD (cura) · click en el sitio o \u2795 para reforzar QA",
       hudAddTc: "➕ Agregar Test Cases",
       hudExit: "Salir (Esc)",
+      hudShip: "Nave:",
+      hudShipColor: "Color:",
+      shipNames: { rocket: "🚀 Cohete", fighter: "✈️ Caza", ufo: "🛸 OVNI", classic: "△ Clásica" },
+      colorNames: { green: "Verde", blue: "Azul", amber: "Ámbar", red: "Rojo", violet: "Violeta" },
       burstWarning: "⚠ Nueva Issue Épica sin tests — deuda técnica",
       recoveredMsg: "✓ Sistema recuperado — contadores reiniciados",
       winTitle: "🏆 Sistema en producción, estable",
@@ -138,6 +286,10 @@
         "<kbd>A</kbd><kbd>D</kbd> rotate · <kbd>W</kbd><kbd>S</kbd> thrust · <kbd>Space</kbd> shoot feature · <kbd>R</kbd> shoot CI/CD (heal) · click the site or \u2795 to reinforce QA",
       hudAddTc: "➕ Add Test Cases",
       hudExit: "Exit (Esc)",
+      hudShip: "Ship:",
+      hudShipColor: "Color:",
+      shipNames: { rocket: "🚀 Rocket", fighter: "✈️ Fighter", ufo: "🛸 UFO", classic: "△ Classic" },
+      colorNames: { green: "Green", blue: "Blue", amber: "Amber", red: "Red", violet: "Violet" },
       burstWarning: "⚠ New Epic Issue with no tests — tech debt",
       recoveredMsg: "✓ System recovered — counters reset",
       winTitle: "🏆 System in production, stable",
@@ -181,6 +333,7 @@
 
     this.keys = {};
     this.ship = null;
+    this.shipPref = loadShipPref();
     this.bullets = [];
     this.particles = [];
     this.rings = [];
@@ -380,6 +533,22 @@
       '<div class="qa-hud-row" style="font-size:0.7rem;color:var(--text-secondary)">' +
       "<span>" + gt("hudBurst") + ' <b data-qa-burst>4</b> ' + gt("hudBurstShots") + "</span>" +
       "</div>" +
+      '<div class="qa-hud-row qa-ship-picker">' +
+      '<span class="qa-hud-label">' + gt("hudShip") + "</span>" +
+      '<div class="qa-ship-options" role="group" aria-label="' + gt("hudShip") + '">' +
+      SHIP_MODELS.map(function (m) {
+        return '<button type="button" class="qa-ship-opt" data-qa-ship="' + m + '">' + gt("shipNames")[m] + "</button>";
+      }).join("") +
+      "</div>" +
+      "</div>" +
+      '<div class="qa-hud-row qa-ship-picker">' +
+      '<span class="qa-hud-label">' + gt("hudShipColor") + "</span>" +
+      '<div class="qa-ship-colors" role="group" aria-label="' + gt("hudShipColor") + '">' +
+      Object.keys(SHIP_COLORS).map(function (c) {
+        return '<button type="button" class="qa-ship-color" data-qa-color="' + c + '" style="--swatch:' + SHIP_COLORS[c] + '" aria-label="' + gt("colorNames")[c] + '" title="' + gt("colorNames")[c] + '"></button>';
+      }).join("") +
+      "</div>" +
+      "</div>" +
       '<div class="qa-hud-controls">' +
       "<span>" + (this.isTouchDevice() ? gt("mobileControlsHint") : gt("hudControls")) + "</span>" +
       '<div class="qa-hud-actions">' +
@@ -397,6 +566,33 @@
     hud.querySelector("[data-qa-exit]").addEventListener("click", function () {
       self.stop();
     });
+
+    // Selector de nave y color (se guarda para la próxima partida)
+    function syncPicker() {
+      hud.querySelectorAll("[data-qa-ship]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-qa-ship") === self.shipPref.model));
+      });
+      hud.querySelectorAll("[data-qa-color]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-qa-color") === self.shipPref.color));
+      });
+    }
+    hud.querySelectorAll("[data-qa-ship]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        self.shipPref.model = b.getAttribute("data-qa-ship");
+        saveShipPref(self.shipPref);
+        syncPicker();
+        b.blur(); // que Espacio siga disparando y no "re-clickee" el botón
+      });
+    });
+    hud.querySelectorAll("[data-qa-color]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        self.shipPref.color = b.getAttribute("data-qa-color");
+        saveShipPref(self.shipPref);
+        syncPicker();
+        b.blur();
+      });
+    });
+    syncPicker();
 
     this.hud = hud;
     this.hudRect = hud.getBoundingClientRect();
@@ -1101,10 +1297,14 @@
     ctx.translate(ship.x, ship.y);
     ctx.rotate(ship.angle);
     ctx.translate(-this.recoil, 0); // retroceso visual al disparar
-    var glow = this.coverage >= 55 ? "#5fc98d" : "#d97757";
+    var shipColor = SHIP_COLORS[this.shipPref.color];
+    // Con la cobertura baja la nave pasa a rojo (alerta), sea cual sea el color elegido
+    var glow = this.coverage >= 55 ? shipColor : "#d97757";
     var thrusting = this.keys["w"] || this.keys["arrowup"];
     var braking = this.keys["s"] || this.keys["arrowdown"];
-    if (SHIP_BODY.complete && SHIP_BODY.naturalWidth) {
+    if (this.shipPref.model !== "rocket") {
+      drawVectorShip(ctx, this.shipPref.model, glow, thrusting);
+    } else if (SHIP_BODY.complete && SHIP_BODY.naturalWidth) {
       var k = SHIP_HEIGHT / BODY_H; // escala px de sprite -> px de pantalla
       var sh = SHIP_HEIGHT;
       var sw = BODY_W * k;
