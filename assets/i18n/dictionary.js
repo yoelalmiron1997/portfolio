@@ -30,9 +30,13 @@ window.I18N = {
     /* ---------- index.html: sobre mí ---------- */
     "about.label": "Sobre<br />mí",
     "about.p1":
-      "Soy Ingeniero en Sistemas de Información con experiencia en QA Manual y Automation. A lo largo de mi carrera he participado en pruebas funcionales, de integración y automatizadas, investigando incidencias y colaborando con equipos de desarrollo para mejorar la calidad del software.",
+      "Soy Ingeniero en Sistemas de Información (UTN - FRLP) con 4 años de experiencia en Quality Assurance (QA), trabajando en testing manual y automatizado sobre sistemas de software.",
     "about.p2":
-      "Disfruto analizar cómo interactúan los sistemas, construir herramientas que faciliten el proceso de testing y seguir aprendiendo nuevas tecnologías para crear soluciones cada vez más robustas.",
+      "Mi experiencia está enfocada en QA Automation, diseño y ejecución de casos de prueba, testing funcional, integración, regresión y análisis de incidencias. He trabajado con Python, Pytest, Robot Framework, Selenium, Playwright, API Testing y JMeter, además de SQL para validación de datos.",
+    "about.p3":
+      "También cuento con experiencia integrando pruebas en entornos CI/CD con Jenkins, trabajando sobre Linux y Docker, y analizando resultados, logs y métricas para investigar fallos y mejorar la confiabilidad de las pruebas.",
+    "about.p4":
+      "Me interesa continuar creciendo como QA Automation Engineer / QA Engineer, participando en proyectos donde pueda aportar una mirada técnica, analítica y orientada a la calidad del software.",
 
     /* ---------- index.html: tecnologías ---------- */
     "tech.eyebrow": "stack",
@@ -262,9 +266,13 @@ window.I18N = {
     /* ---------- index.html: about ---------- */
     "about.label": "About<br />me",
     "about.p1":
-      "I'm an Information Systems Engineer with experience in Manual and Automation QA. Throughout my career I've worked on functional, integration and automated testing, investigating issues and collaborating with development teams to improve software quality.",
+      "I'm an Information Systems Engineer (UTN - FRLP) with 4 years of experience in Quality Assurance (QA), working on manual and automated testing of software systems.",
     "about.p2":
-      "I enjoy analyzing how systems interact, building tools that make testing easier, and keeping up with new technologies to build increasingly robust solutions.",
+      "My experience focuses on QA Automation, test case design and execution, functional, integration and regression testing, and defect analysis. I've worked with Python, Pytest, Robot Framework, Selenium, Playwright, API Testing and JMeter, as well as SQL for data validation.",
+    "about.p3":
+      "I also have experience integrating tests into CI/CD environments with Jenkins, working on Linux and Docker, and analyzing results, logs and metrics to investigate failures and improve test reliability.",
+    "about.p4":
+      "I'm looking to keep growing as a QA Automation Engineer / QA Engineer, joining projects where I can bring a technical, analytical and quality-driven perspective to software.",
 
     /* ---------- index.html: tech stack ---------- */
     "tech.eyebrow": "stack",

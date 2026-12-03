@@ -340,7 +340,7 @@
     hud.innerHTML =
       '<div class="qa-hud-row qa-hud-system-row">' +
       '<span class="qa-hud-system-label">' + gt("hudSystemLabel") + "</span>" +
-      '<span class="qa-hud-system-name">yoelalmiron@portfolio</span>' +
+      '<span class="qa-hud-system-name">yoelalmiron1997@gmail.com</span>' +
       '<span class="qa-hud-system-status" data-qa-system-status>' + gt("hudStatusEstable") + "</span>" +
       "</div>" +
       '<div class="qa-hud-row">' +
