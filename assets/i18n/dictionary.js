@@ -43,6 +43,7 @@ window.I18N = {
     "tech.title": "Tecnologías",
     "tech.aiEyebrow": "stack de IA",
     "tech.aiTitle": "Inteligencia Artificial",
+    "tech.agentic": "IA Agéntica",
 
     /* ---------- index.html: experiencia ---------- */
     "exp.eyebrow": "trayectoria",
@@ -281,6 +282,7 @@ window.I18N = {
     "tech.title": "Tech Stack",
     "tech.aiEyebrow": "AI stack",
     "tech.aiTitle": "Artificial Intelligence",
+    "tech.agentic": "Agentic AI",
 
     /* ---------- index.html: experience ---------- */
     "exp.eyebrow": "career",
