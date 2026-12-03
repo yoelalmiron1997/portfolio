@@ -45,11 +45,24 @@
   50% { box-shadow: 0 8px 28px rgba(95, 201, 141, 0.35), 0 0 0 10px rgba(95, 201, 141, 0); }
 }
 
-.qa-game-launcher .pulse {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #0d1512;
+.qa-game-launcher {
+  font-size: 0.95rem;
+  padding: 0.6rem 1.15rem 0.6rem 0.85rem;
+  border-radius: 999px;
+  gap: 0.5rem;
+}
+
+.qa-game-launcher .icon {
+  width: 22px;
+  height: 30px;
+  object-fit: contain;
+  transform: rotate(35deg);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  transition: transform 0.25s var(--ease);
+}
+
+.qa-game-launcher:hover .icon {
+  transform: rotate(35deg) translate(2px, -4px);
 }
 
 /* ---------- Overlay del juego ---------- */

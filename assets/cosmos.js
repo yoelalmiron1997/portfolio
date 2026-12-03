@@ -24,6 +24,7 @@
   var stars = [];
   var rocks = [];
   var shooting = null;
+  var nebula = null; // canvas offscreen con las nubes de cosmos
   var nextShootAt = 0;
   var rafId = null;
   var lastTs = 0;
@@ -84,6 +85,52 @@
     return rk;
   }
 
+  // Nebulosas: nubes de color suaves, sobre todo en los márgenes donde
+  // flotan los cráteres. Se pintan una sola vez en un canvas aparte.
+  function buildNebula() {
+    nebula = document.createElement("canvas");
+    nebula.width = Math.round(W * dpr);
+    nebula.height = Math.round(H * dpr);
+    var n = nebula.getContext("2d");
+    n.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var palette = [
+      [95, 201, 141], // verde del sitio
+      [127, 166, 201], // azul
+      [150, 110, 210], // violeta
+      [220, 174, 103], // ámbar
+    ];
+    var g = gutters();
+    var clouds = W < 720 ? 4 : 9;
+    for (var i = 0; i < clouds; i++) {
+      var c = palette[i % palette.length];
+      var side = i % 2 === 0 ? -1 : 1;
+      var x = g ? (side < 0 ? rand(-40, g + 60) : rand(W - g - 60, W + 40)) : rand(0, W);
+      var y = rand(-40, H + 40);
+      var r = rand(140, 320);
+      // Gradiente circular escalado: la nube se desvanece sin bordes duros
+      n.save();
+      n.translate(x, y);
+      n.rotate(rand(0, Math.PI));
+      n.scale(1, rand(0.45, 0.8));
+      var grad = n.createRadialGradient(0, 0, 0, 0, 0, r);
+      grad.addColorStop(0, "rgba(" + c.join(",") + ", 0.16)");
+      grad.addColorStop(0.45, "rgba(" + c.join(",") + ", 0.07)");
+      grad.addColorStop(1, "rgba(" + c.join(",") + ", 0)");
+      n.fillStyle = grad;
+      n.beginPath();
+      n.arc(0, 0, r, 0, Math.PI * 2);
+      n.fill();
+      n.restore();
+    }
+    // Polvo de estrellas dentro de las nubes
+    for (var k = 0; k < (W * H) / 9000; k++) {
+      n.fillStyle = "rgba(255, 255, 255," + rand(0.08, 0.3) + ")";
+      n.beginPath();
+      n.arc(rand(0, W), rand(0, H), rand(0.3, 0.7), 0, Math.PI * 2);
+      n.fill();
+    }
+  }
+
   function build() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth;
@@ -101,7 +148,7 @@
       stars.push({
         x: rand(0, W),
         y: rand(0, H),
-        r: layer < 0.7 ? rand(0.4, 0.9) : layer < 0.95 ? rand(0.9, 1.4) : rand(1.4, 2),
+        r: layer < 0.65 ? rand(0.5, 1) : layer < 0.9 ? rand(1, 1.6) : rand(1.7, 2.6),
         depth: layer < 0.7 ? 0.04 : layer < 0.95 ? 0.08 : 0.14,
         phase: rand(0, Math.PI * 2),
         speed: rand(0.6, 2.2),
@@ -118,6 +165,7 @@
     for (var k = 0; k < rockCount; k++) {
       rocks.push(makeRock(rand(Math.min(7, maxR), maxR), k % 2 === 0 ? -1 : 1));
     }
+    buildNebula();
   }
 
   function starColor(s, a, light) {
@@ -136,7 +184,18 @@
     ctx.translate(rk.x, y);
     ctx.rotate(rk.rot);
     var faint = gutters() ? 1 : 0.45;
-    ctx.globalAlpha = (light ? 0.35 : 0.55) * faint;
+    // Halo de luz alrededor de la luna (iluminada por el "sol")
+    if (!light) {
+      var halo = ctx.createRadialGradient(0, 0, r * 0.6, 0, 0, r * 2.6);
+      halo.addColorStop(0, rk.tint === "moon" ? "rgba(170, 210, 255, 0.28)" : "rgba(255, 180, 120, 0.26)");
+      halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.globalAlpha = faint;
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 2.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = (light ? 0.4 : 0.85) * faint;
 
     // Cuerpo con contorno irregular
     var base = rk.tint === "moon" ? [150, 160, 155] : [168, 128, 104];
@@ -176,25 +235,46 @@
     var scrollY = window.scrollY || 0;
     ctx.clearRect(0, 0, W, H);
 
+    // Nebulosas (parallax muy lento)
+    if (nebula) {
+      ctx.save();
+      ctx.globalAlpha = light ? 0.35 : 1;
+      var ny = -((scrollY * 0.02) % H);
+      ctx.drawImage(nebula, 0, ny, W, H);
+      ctx.drawImage(nebula, 0, ny + H, W, H);
+      ctx.restore();
+    }
+
     // Estrellas (parallax + titileo)
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
       var y = s.y - scrollY * s.depth;
       y = ((y % H) + H) % H;
-      var tw = reduceMotion ? 0.8 : 0.55 + 0.45 * Math.sin(t * 0.001 * s.speed + s.phase);
-      ctx.fillStyle = starColor(s, tw * (light ? 0.6 : 0.85), light);
+      var tw = reduceMotion ? 0.9 : 0.6 + 0.4 * Math.sin(t * 0.001 * s.speed + s.phase);
+      // Resplandor suave alrededor de las estrellas medianas y grandes
+      if (s.r > 1 && !light) {
+        var gl = ctx.createRadialGradient(s.x, y, 0, s.x, y, s.r * 4.5);
+        gl.addColorStop(0, starColor(s, tw * 0.55, light));
+        gl.addColorStop(1, starColor(s, 0, light));
+        ctx.fillStyle = gl;
+        ctx.beginPath();
+        ctx.arc(s.x, y, s.r * 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = starColor(s, Math.min(1, tw * (light ? 0.7 : 1.1)), light);
       ctx.beginPath();
       ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
       ctx.fill();
       // Destello en cruz para las estrellas más grandes
-      if (s.r > 1.5 && !light) {
-        ctx.strokeStyle = starColor(s, tw * 0.35, light);
-        ctx.lineWidth = 0.6;
+      if (s.r > 1.6 && !light) {
+        var len = s.r * (4 + 3 * tw);
+        ctx.strokeStyle = starColor(s, tw * 0.6, light);
+        ctx.lineWidth = 0.8;
         ctx.beginPath();
-        ctx.moveTo(s.x - s.r * 3, y);
-        ctx.lineTo(s.x + s.r * 3, y);
-        ctx.moveTo(s.x, y - s.r * 3);
-        ctx.lineTo(s.x, y + s.r * 3);
+        ctx.moveTo(s.x - len, y);
+        ctx.lineTo(s.x + len, y);
+        ctx.moveTo(s.x, y - len);
+        ctx.lineTo(s.x, y + len);
         ctx.stroke();
       }
     }

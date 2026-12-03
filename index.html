@@ -19,8 +19,8 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="assets/game/qa-game.css" />
+  <link rel="stylesheet" href="styles.css?v=20261202b" />
+  <link rel="stylesheet" href="assets/game/qa-game.css?v=20261202b" />
   <script>
     (function () {
       try {
@@ -156,14 +156,16 @@
           <div class="label-col reveal" data-i18n-html="about.label">Sobre<br />mí</div>
           <div class="reveal">
             <p data-i18n="about.p1">
-              Soy Ingeniero en Sistemas de Información con experiencia en QA Manual y Automation. 
-              A lo largo de mi carrera he participado en pruebas funcionales, de integración y automatizadas, 
-              investigando incidencias y colaborando con equipos de desarrollo para mejorar la calidad del software. 
-
+              Soy Ingeniero en Sistemas de Información (UTN - FRLP) con 4 años de experiencia en Quality Assurance (QA), trabajando en testing manual y automatizado sobre sistemas de software.
             </p>
             <p data-i18n="about.p2">
-              Disfruto analizar cómo interactúan los sistemas, construir herramientas que faciliten el proceso de 
-              testing y seguir aprendiendo nuevas tecnologías para crear soluciones cada vez más robustas.
+              Mi experiencia está enfocada en QA Automation, diseño y ejecución de casos de prueba, testing funcional, integración, regresión y análisis de incidencias. He trabajado con Python, Pytest, Robot Framework, Selenium, Playwright, API Testing y JMeter, además de SQL para validación de datos.
+            </p>
+            <p data-i18n="about.p3">
+              También cuento con experiencia integrando pruebas en entornos CI/CD con Jenkins, trabajando sobre Linux y Docker, y analizando resultados, logs y métricas para investigar fallos y mejorar la confiabilidad de las pruebas.
+            </p>
+            <p data-i18n="about.p4">
+              Me interesa continuar creciendo como QA Automation Engineer / QA Engineer, participando en proyectos donde pueda aportar una mirada técnica, analítica y orientada a la calidad del software.
             </p>
           </div>
         </div>
@@ -199,6 +201,7 @@
           <span class="tech-tag">Zabbix</span>
           <span class="tech-tag">Metricbeat</span>
           <span class="tech-tag">Docker</span>
+          <span class="tech-tag">Kubernetes</span>
           <span class="tech-tag">Portainer</span>
           <span class="tech-tag">Linux</span>
           <span class="tech-tag">schroot</span>
@@ -220,8 +223,14 @@
         <div class="edu-list">
           <div class="edu-block reveal">
             <div>
-              <p class="edu-source" data-i18n="exp.itlg.source">ITLG para Ascentio</p>
-              <h3 data-i18n="exp.itlg.role">QA de Integración</h3>
+              <div class="exp-head">
+                <img class="exp-logo" src="assets/logos/itlg.svg" alt="Logo de ITLG" width="48" height="48" loading="lazy" />
+                <img class="exp-logo" src="assets/logos/ascentio.svg" alt="Logo de Ascentio" width="48" height="48" loading="lazy" />
+                <div>
+                  <p class="edu-source" data-i18n="exp.itlg.source">ITLG para Ascentio</p>
+                  <h3 data-i18n="exp.itlg.role">QA de Integración</h3>
+                </div>
+              </div>
               <p class="exp-meta"><span class="status status-progress" data-i18n="exp.current">Actual</span></p>
               <p class="project-desc" data-i18n="exp.itlg.desc">
                 Actualmente me desempeño como QA de integración en ITLG, asignado a Ascentio: valido la integración entre componentes y sistemas del cliente, diseñando y ejecutando pruebas de integración y end-to-end, analizando requerimientos e interfaces y dando seguimiento a los defectos junto a los equipos de desarrollo.
@@ -245,8 +254,13 @@
 
           <div class="edu-block reveal">
             <div>
-              <p class="edu-source" data-i18n="exp.invap.source">INVAP S.A.U. · Remoto · 01/2024 — 06/2026</p>
-              <h3 data-i18n="exp.invap.role">QA Tester — Manual &amp; Automation</h3>
+              <div class="exp-head">
+                <img class="exp-logo" src="assets/logos/invap.svg" alt="Logo de INVAP" width="48" height="48" loading="lazy" />
+                <div>
+                  <p class="edu-source" data-i18n="exp.invap.source">INVAP S.A.U. · Remoto · 01/2024 — 06/2026</p>
+                  <h3 data-i18n="exp.invap.role">QA Tester — Manual &amp; Automation</h3>
+                </div>
+              </div>
               <p class="project-desc" data-i18n="exp.invap.desc">
                 Testing manual y automatizado de software crítico, incluyendo la computadora de a bordo (OBC) del satélite SABIA-Mar. Validación de productos ETL y sus pipelines de datos, con verificación de series temporales en InfluxDB a través de InfluxProxy y servicios desplegados en contenedores gestionados con Portainer. Automatización con Python, Pytest y Robot Framework (suites de regresión de 700+ casos) ejecutada en pipelines de Jenkins. Pruebas funcionales, de integración y end-to-end, gestión de defectos en Jira y evidencia para decisiones de release, en equipos Scrum.
               </p>
@@ -275,8 +289,13 @@
 
           <div class="edu-block reveal">
             <div>
-              <p class="edu-source" data-i18n="exp.wallbit.source">Wallbit · Freelance · Fintech · 10/2023 — 12/2023</p>
-              <h3 data-i18n="exp.wallbit.role">QA Tester — Performance Testing</h3>
+              <div class="exp-head">
+                <img class="exp-logo" src="assets/logos/wallbit.svg" alt="Logo de Wallbit" width="48" height="48" loading="lazy" />
+                <div>
+                  <p class="edu-source" data-i18n="exp.wallbit.source">Wallbit · Freelance · Fintech · 10/2023 — 12/2023</p>
+                  <h3 data-i18n="exp.wallbit.role">QA Tester — Performance Testing</h3>
+                </div>
+              </div>
               <p class="project-desc" data-i18n="exp.wallbit.desc">
                 Pruebas de performance y carga con Apache JMeter sobre una plataforma fintech, validando el comportamiento del sistema bajo condiciones de tráfico esperadas, con análisis y reporte de resultados. Testing manual complementario y exposición a Cypress dentro del pipeline de CI/CD.
               </p>
@@ -299,8 +318,13 @@
 
           <div class="edu-block reveal">
             <div>
-              <p class="edu-source" data-i18n="exp.ldp.source">LibroDePases · 04/2022 — 06/2022</p>
-              <h3 data-i18n="exp.ldp.role">QA Documentation</h3>
+              <div class="exp-head">
+                <img class="exp-logo" src="assets/logos/librodepases.svg" alt="Logo de LibroDePases" width="48" height="48" loading="lazy" />
+                <div>
+                  <p class="edu-source" data-i18n="exp.ldp.source">LibroDePases · 04/2022 — 06/2022</p>
+                  <h3 data-i18n="exp.ldp.role">QA Documentation</h3>
+                </div>
+              </div>
               <p class="project-desc" data-i18n="exp.ldp.desc">
                 Testing de APIs REST con Postman y validación de la documentación funcional y técnica, incluyendo la revisión y actualización de especificaciones Swagger/OpenAPI para asegurar que reflejaran el comportamiento real de los endpoints.
               </p>
@@ -466,11 +490,11 @@
   </footer>
 
   <script src="assets/theme.js"></script>
-  <script src="assets/cosmos.js"></script>
+  <script src="assets/cosmos.js?v=20261202b"></script>
   <script src="assets/i18n/dictionary.js"></script>
   <script src="data/projects.js"></script>
   <script src="script.js"></script>
   <script src="assets/i18n/i18n.js"></script>
-  <script src="assets/game/qa-game.js"></script>
+  <script src="assets/game/qa-game.js?v=20261202b"></script>
 </body>
 </html>
