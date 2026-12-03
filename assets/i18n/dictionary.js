@@ -50,7 +50,7 @@ window.I18N = {
     "exp.invap.source": "INVAP S.A.U. · Remoto · 01/2024 — 06/2026",
     "exp.invap.role": "QA Tester — Manual & Automation",
     "exp.invap.desc":
-      "Testing manual y automatizado de software crítico, incluyendo la computadora de a bordo (OBC) del satélite SABIA-Mar. Diseño y mantenimiento de suites de regresión automatizadas con Robot Framework y Python (700+ casos de prueba) integradas en pipelines de CI/CD con Jenkins y GitLab CI. Pruebas funcionales, de integración, end-to-end y de APIs, validación de datos con SQL, análisis de requerimientos desde etapas tempranas, gestión de defectos en Jira y preparación de evidencia para decisiones de release, en equipos Scrum.",
+      "Testing manual y automatizado de software crítico, incluyendo la computadora de a bordo (OBC) del satélite SABIA-Mar. Validación de productos ETL y sus pipelines de datos, con verificación de series temporales en InfluxDB a través de InfluxProxy y servicios desplegados en contenedores gestionados con Portainer. Automatización con Python, Pytest y Robot Framework (suites de regresión de 700+ casos) ejecutada en pipelines de Jenkins. Pruebas funcionales, de integración y end-to-end, gestión de defectos en Jira y evidencia para decisiones de release, en equipos Scrum.",
     "exp.wallbit.source": "Wallbit · Freelance · Fintech · 10/2023 — 12/2023",
     "exp.wallbit.role": "QA Tester — Performance Testing",
     "exp.wallbit.desc":
@@ -282,7 +282,7 @@ window.I18N = {
     "exp.invap.source": "INVAP S.A.U. · Remote · 01/2024 — 06/2026",
     "exp.invap.role": "QA Tester — Manual & Automation",
     "exp.invap.desc":
-      "Manual and automated testing of mission-critical software, including the On-Board Computer (OBC) of the SABIA-Mar satellite. Designed and maintained automated regression suites with Robot Framework and Python (700+ test cases) integrated into CI/CD pipelines with Jenkins and GitLab CI. Functional, integration, end-to-end and API testing, SQL data validation, early-stage requirements analysis, defect management in Jira and release evidence for go/no-go decisions, within Scrum teams.",
+      "Manual and automated testing of mission-critical software, including the On-Board Computer (OBC) of the SABIA-Mar satellite. Validated ETL products and their data pipelines, checking time-series data in InfluxDB through InfluxProxy and containerized services managed with Portainer. Automation with Python, Pytest and Robot Framework (regression suites of 700+ test cases) running in Jenkins pipelines. Functional, integration and end-to-end testing, defect management in Jira and release evidence for go/no-go decisions, within Scrum teams.",
     "exp.wallbit.source": "Wallbit · Freelance · Fintech · 10/2023 — 12/2023",
     "exp.wallbit.role": "QA Tester — Performance Testing",
     "exp.wallbit.desc":
