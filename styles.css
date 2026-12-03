@@ -764,6 +764,25 @@ p {
   color: var(--accent-pass);
 }
 
+.tech-subsection {
+  margin-top: var(--sp-5);
+}
+
+.tech-subtitle {
+  font-size: 1.35rem;
+  margin: 0.35rem 0 var(--sp-3);
+}
+
+.tech-tag-ai {
+  border-color: var(--accent-info-dim);
+  background: var(--accent-info-dim);
+}
+
+.tech-tag-ai:hover {
+  border-color: var(--accent-info);
+  color: var(--accent-info);
+}
+
 /* ---------- Projects ---------- */
 .project-list {
   display: grid;
