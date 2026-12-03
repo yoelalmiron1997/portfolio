@@ -225,7 +225,7 @@
     if (this.active) return;
     this.active = true;
 
-    window.scrollTo(0, 0);
+    // Se juega en la misma parte de la página donde estás: no movemos el scroll.
     if (this.launcher) this.launcher.style.display = "none";
 
     this.coverage = 99;
@@ -503,6 +503,10 @@
       return;
     }
     this.keys[k] = true;
+    // Las flechas controlan la nave: que no desplacen la página.
+    if (k === "arrowup" || k === "arrowdown" || k === "arrowleft" || k === "arrowright") {
+      e.preventDefault();
+    }
     if (k === " " || k === "spacebar") {
       e.preventDefault();
       this.shoot();
