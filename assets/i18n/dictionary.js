@@ -44,13 +44,13 @@ window.I18N = {
     "exp.current": "Actual",
     "exp.site": "Sitio web",
     "exp.itlg.source": "ITLG para Ascentio",
-    "exp.itlg.role": "QA Engineer",
+    "exp.itlg.role": "QA de Integración",
     "exp.itlg.desc":
-      "Actualmente formo parte del equipo de QA de ITLG asignado a Ascentio, participando en el aseguramiento de calidad de los productos de software del cliente: análisis de requerimientos, diseño y ejecución de pruebas, automatización y seguimiento de defectos junto a los equipos de desarrollo.",
+      "Actualmente me desempeño como QA de integración en ITLG, asignado a Ascentio: valido la integración entre componentes y sistemas del cliente, diseñando y ejecutando pruebas de integración y end-to-end, analizando requerimientos e interfaces y dando seguimiento a los defectos junto a los equipos de desarrollo.",
     "exp.invap.source": "INVAP S.A.U. · Remoto · 01/2024 — 06/2026",
-    "exp.invap.role": "QA Engineer",
+    "exp.invap.role": "QA Tester — Manual & Automation",
     "exp.invap.desc":
-      "Aseguramiento de calidad de software crítico, incluyendo la computadora de a bordo (OBC) del satélite SABIA-Mar. Diseño y mantenimiento de suites de regresión automatizadas con Robot Framework y Python (700+ casos de prueba) integradas en pipelines de CI/CD con Jenkins y GitLab CI. Pruebas funcionales, de integración, end-to-end y de APIs, validación de datos con SQL, análisis de requerimientos desde etapas tempranas, gestión de defectos en Jira y preparación de evidencia para decisiones de release, en equipos Scrum.",
+      "Testing manual y automatizado de software crítico, incluyendo la computadora de a bordo (OBC) del satélite SABIA-Mar. Diseño y mantenimiento de suites de regresión automatizadas con Robot Framework y Python (700+ casos de prueba) integradas en pipelines de CI/CD con Jenkins y GitLab CI. Pruebas funcionales, de integración, end-to-end y de APIs, validación de datos con SQL, análisis de requerimientos desde etapas tempranas, gestión de defectos en Jira y preparación de evidencia para decisiones de release, en equipos Scrum.",
     "exp.wallbit.source": "Wallbit · Freelance · Fintech · 10/2023 — 12/2023",
     "exp.wallbit.role": "QA Tester — Performance Testing",
     "exp.wallbit.desc":
@@ -276,13 +276,13 @@ window.I18N = {
     "exp.current": "Current",
     "exp.site": "Website",
     "exp.itlg.source": "ITLG for Ascentio",
-    "exp.itlg.role": "QA Engineer",
+    "exp.itlg.role": "Integration QA",
     "exp.itlg.desc":
-      "I'm currently part of ITLG's QA team assigned to Ascentio, working on quality assurance for the client's software products: requirements analysis, test design and execution, automation and defect tracking alongside the development teams.",
+      "I currently work as an Integration QA at ITLG, assigned to Ascentio: I validate the integration between the client's components and systems, designing and running integration and end-to-end tests, analyzing requirements and interfaces, and tracking defects alongside the development teams.",
     "exp.invap.source": "INVAP S.A.U. · Remote · 01/2024 — 06/2026",
-    "exp.invap.role": "QA Engineer",
+    "exp.invap.role": "QA Tester — Manual & Automation",
     "exp.invap.desc":
-      "Quality assurance for mission-critical software, including the On-Board Computer (OBC) of the SABIA-Mar satellite. Designed and maintained automated regression suites with Robot Framework and Python (700+ test cases) integrated into CI/CD pipelines with Jenkins and GitLab CI. Functional, integration, end-to-end and API testing, SQL data validation, early-stage requirements analysis, defect management in Jira and release evidence for go/no-go decisions, within Scrum teams.",
+      "Manual and automated testing of mission-critical software, including the On-Board Computer (OBC) of the SABIA-Mar satellite. Designed and maintained automated regression suites with Robot Framework and Python (700+ test cases) integrated into CI/CD pipelines with Jenkins and GitLab CI. Functional, integration, end-to-end and API testing, SQL data validation, early-stage requirements analysis, defect management in Jira and release evidence for go/no-go decisions, within Scrum teams.",
     "exp.wallbit.source": "Wallbit · Freelance · Fintech · 10/2023 — 12/2023",
     "exp.wallbit.role": "QA Tester — Performance Testing",
     "exp.wallbit.desc":
