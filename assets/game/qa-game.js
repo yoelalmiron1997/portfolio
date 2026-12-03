@@ -78,8 +78,8 @@
 
   var GAME_I18N = {
     es: {
-      launcherLabel: "Testeá la Resistencia del Portfolio",
-      launcherAria: "Abrir minijuego QA Defense",
+      launcherLabel: "Jugar",
+      launcherAria: "Jugar: testeá la resistencia del portfolio",
       hudSystemLabel: "🛡 Sistema en defensa:",
       hudStatusEstable: "ESTABLE",
       hudStatusDegradado: "DEGRADADO",
@@ -111,8 +111,8 @@
       mobileControlsHint: "Tocá y arrastrá para mover · botones para disparar",
     },
     en: {
-      launcherLabel: "Test the Portfolio's Resilience",
-      launcherAria: "Open QA Defense minigame",
+      launcherLabel: "Play",
+      launcherAria: "Play: test the portfolio's resilience",
       hudSystemLabel: "🛡 System under defense:",
       hudStatusEstable: "STABLE",
       hudStatusDegradado: "DEGRADED",
@@ -175,6 +175,10 @@
     this.ship = null;
     this.bullets = [];
     this.particles = [];
+    this.rings = [];
+    this.flashes = [];
+    this.shake = 0;
+    this.recoil = 0;
     this.targets = [];
 
     this.coverage = 99;
@@ -204,8 +208,7 @@
     launcher.className = "qa-game-launcher";
     launcher.setAttribute("aria-label", gt("launcherAria"));
     launcher.innerHTML =
-      '<span class="pulse" aria-hidden="true"></span>' +
-      '<span class="icon" aria-hidden="true">🎮</span>' +
+      '<img class="icon" src="' + SHIP_IMG.src + '" alt="" aria-hidden="true" />' +
       '<span class="label">' + gt("launcherLabel") + "</span>";
     launcher.addEventListener("click", function () {
       self.start();
@@ -237,6 +240,10 @@
     this.bugsImpacted = 0;
     this.bullets = [];
     this.particles = [];
+    this.rings = [];
+    this.flashes = [];
+    this.shake = 0;
+    this.recoil = 0;
     this.keys = {};
     this.shotTimestamps = [];
     this.elapsed = 0;
@@ -658,6 +665,8 @@
     // Bullets
     var self = this;
     this.bullets = this.bullets.filter(function (b) {
+      b.trail.push({ x: b.x, y: b.y });
+      if (b.trail.length > 9) b.trail.shift();
       b.x += b.vx * dt;
       b.y += b.vy * dt;
       b.life -= dt;
@@ -686,11 +695,24 @@
 
     // Particles
     this.particles = this.particles.filter(function (p) {
+      var drag = Math.pow(p.drag || 0.9, dt * 60 * 0.15);
+      p.vx *= drag;
+      p.vy *= drag;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       p.life -= dt;
       return p.life > 0;
     });
+    this.rings = this.rings.filter(function (r) {
+      r.life -= dt;
+      return r.life > 0;
+    });
+    this.flashes = this.flashes.filter(function (f) {
+      f.life -= dt;
+      return f.life > 0;
+    });
+    this.shake = Math.max(0, this.shake - dt * 40);
+    this.recoil = Math.max(0, this.recoil - dt * 60);
 
     // Si el sistema se recuperó por completo (salud 100%, viniendo de
     // haber estado dañado), arrancamos de cero los contadores de
@@ -799,7 +821,9 @@
       vy: Math.sin(ship.angle) * speed + ship.vy,
       life: 1.4,
       kind: "feature",
+      trail: [],
     });
+    this.muzzleFlash("255, 224, 130", 1);
     this.featuresLaunched++;
 
     // Ráfaga: mandar muchas features en poco tiempo (una "épica" sin
@@ -836,7 +860,33 @@
       vy: Math.sin(ship.angle) * speed + ship.vy,
       life: 1.4,
       kind: "cicd",
+      trail: [],
     });
+    this.muzzleFlash("127, 190, 255", 1.4);
+  };
+
+  // Fogonazo en la punta de la nave + retroceso + leve temblor.
+  QAGame.prototype.muzzleFlash = function (rgb, power) {
+    var ship = this.ship;
+    var nx = ship.x + Math.cos(ship.angle) * SHIP_NOSE;
+    var ny = ship.y + Math.sin(ship.angle) * SHIP_NOSE;
+    this.flashes.push({ x: nx, y: ny, r: 26 * power, life: 0.12, maxLife: 0.12, rgb: rgb });
+    this.rings.push({ x: nx, y: ny, r0: 4, r1: 34 * power, life: 0.22, maxLife: 0.22, rgb: rgb, width: 3 });
+    for (var i = 0; i < 9; i++) {
+      var a = ship.angle + rand(-0.55, 0.55);
+      var s = rand(180, 420) * power;
+      this.particles.push({
+        x: nx, y: ny,
+        vx: Math.cos(a) * s + ship.vx, vy: Math.sin(a) * s + ship.vy,
+        life: rand(0.12, 0.28), maxLife: 0.28,
+        color: "rgba(" + rgb + ", 1)", size: rand(1.5, 3.2), streak: true, drag: 0.85,
+      });
+    }
+    // Retroceso físico y visual
+    ship.vx -= Math.cos(ship.angle) * 26 * power;
+    ship.vy -= Math.sin(ship.angle) * 26 * power;
+    this.recoil = 7 * power;
+    this.shake = Math.max(this.shake, 3 * power);
   };
 
   QAGame.prototype.handleHit = function (target, x, y) {
@@ -901,20 +951,33 @@
     target.el.classList.add("qa-hit-shake");
   };
 
+  // Explosión exagerada: destello, dos ondas expansivas, chispas
+  // alargadas, brasas que caen lento y temblor de pantalla.
   QAGame.prototype.spawnBurst = function (x, y, color) {
-    for (var i = 0; i < 10; i++) {
-      var a = rand(0, Math.PI * 2);
-      var s = rand(60, 220);
+    var rgb = (color.match(/\d+\s*,\s*\d+\s*,\s*\d+/) || ["242, 239, 230"])[0];
+    this.flashes.push({ x: x, y: y, r: 70, life: 0.18, maxLife: 0.18, rgb: rgb });
+    this.rings.push({ x: x, y: y, r0: 6, r1: 95, life: 0.45, maxLife: 0.45, rgb: rgb, width: 5 });
+    this.rings.push({ x: x, y: y, r0: 2, r1: 55, life: 0.3, maxLife: 0.3, rgb: "255, 255, 255", width: 2 });
+    var i, a, s;
+    for (i = 0; i < 26; i++) {
+      a = rand(0, Math.PI * 2);
+      s = rand(220, 620);
       this.particles.push({
-        x: x,
-        y: y,
-        vx: Math.cos(a) * s,
-        vy: Math.sin(a) * s,
-        life: rand(0.25, 0.5),
-        maxLife: 0.5,
-        color: color,
+        x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s,
+        life: rand(0.25, 0.55), maxLife: 0.55,
+        color: color, size: rand(1.6, 3.4), streak: true, drag: 0.82,
       });
     }
+    for (i = 0; i < 14; i++) {
+      a = rand(0, Math.PI * 2);
+      s = rand(30, 140);
+      this.particles.push({
+        x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s,
+        life: rand(0.5, 1.1), maxLife: 1.1,
+        color: color, size: rand(2.5, 5.5), streak: false, drag: 0.9,
+      });
+    }
+    this.shake = Math.max(this.shake, 9);
   };
 
   QAGame.prototype.floatText = function (x, y, text, cls) {
@@ -938,30 +1001,98 @@
 
     ctx.clearRect(0, 0, w, h);
 
-    // Bullets
-    this.bullets.forEach(function (b) {
-      ctx.fillStyle = b.kind === "cicd" ? "#7fa6c9" : "#f2efe6";
+    // Temblor de pantalla
+    ctx.save();
+    var reduceMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (this.shake > 0 && !reduceMotion) {
+      ctx.translate(rand(-this.shake, this.shake), rand(-this.shake, this.shake));
+    }
+    ctx.globalCompositeOperation = "lighter";
+
+    // Destellos (fogonazos y explosiones)
+    this.flashes.forEach(function (f) {
+      var k = clamp(f.life / f.maxLife, 0, 1);
+      var gr = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * (1.3 - k * 0.3));
+      gr.addColorStop(0, "rgba(255, 255, 255," + 0.95 * k + ")");
+      gr.addColorStop(0.35, "rgba(" + f.rgb + "," + 0.7 * k + ")");
+      gr.addColorStop(1, "rgba(" + f.rgb + ", 0)");
+      ctx.fillStyle = gr;
       ctx.beginPath();
-      ctx.arc(b.x, b.y, b.kind === "cicd" ? 3.4 : 2.4, 0, Math.PI * 2);
+      ctx.arc(f.x, f.y, f.r * 1.3, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    // Particles
-    this.particles.forEach(function (p) {
-      var alpha = clamp(p.life / p.maxLife, 0, 1);
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = p.color;
+    // Ondas expansivas
+    this.rings.forEach(function (r) {
+      var k = clamp(r.life / r.maxLife, 0, 1);
+      var t = 1 - k;
+      var rad = r.r0 + (r.r1 - r.r0) * (1 - Math.pow(1 - t, 3));
+      ctx.strokeStyle = "rgba(" + r.rgb + "," + 0.85 * k + ")";
+      ctx.lineWidth = Math.max(0.5, r.width * k);
       ctx.beginPath();
-      ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+      ctx.arc(r.x, r.y, rad, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+
+    // Disparos: rayos con estela y resplandor
+    this.bullets.forEach(function (b) {
+      var cicd = b.kind === "cicd";
+      var core = cicd ? "rgba(200, 230, 255, 1)" : "rgba(255, 250, 225, 1)";
+      var glow = cicd ? "127, 190, 255" : "255, 196, 90";
+      var tr = b.trail;
+      for (var i = 1; i < tr.length; i++) {
+        var k = i / tr.length;
+        ctx.strokeStyle = "rgba(" + glow + "," + 0.55 * k + ")";
+        ctx.lineWidth = (cicd ? 9 : 7) * k;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(tr[i - 1].x, tr[i - 1].y);
+        ctx.lineTo(i === tr.length - 1 ? b.x : tr[i].x, i === tr.length - 1 ? b.y : tr[i].y);
+        ctx.stroke();
+      }
+      var halo = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, cicd ? 18 : 14);
+      halo.addColorStop(0, "rgba(" + glow + ", 0.9)");
+      halo.addColorStop(1, "rgba(" + glow + ", 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, cicd ? 18 : 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, cicd ? 5 : 4, 0, Math.PI * 2);
       ctx.fill();
     });
+
+    // Partículas: chispas alargadas + brasas
+    this.particles.forEach(function (p) {
+      var alpha = clamp(p.life / p.maxLife, 0, 1);
+      var size = p.size || 2;
+      ctx.globalAlpha = alpha;
+      if (p.streak) {
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = size;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x - p.vx * 0.035, p.y - p.vy * 0.035);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, size * (0.4 + alpha * 0.6), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
     ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
 
     // Ship
     var ship = this.ship;
     ctx.save();
     ctx.translate(ship.x, ship.y);
     ctx.rotate(ship.angle);
+    ctx.translate(-this.recoil, 0); // retroceso visual al disparar
     var glow = this.coverage >= 55 ? "#5fc98d" : "#d97757";
     var thrusting = this.keys["w"] || this.keys["arrowup"];
     if (SHIP_IMG.complete && SHIP_IMG.naturalWidth) {
@@ -999,6 +1130,7 @@
       ctx.stroke();
     }
     ctx.restore();
+    ctx.restore(); // temblor de pantalla
   };
 
   /* ---------------- HUD ---------------- */
